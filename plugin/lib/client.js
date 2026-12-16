@@ -6,26 +6,42 @@ window.__ModuleLoader__.load({
     const id = 'dsh-aikit-studio'
     const kind = 'aikit-studio-fixture'
     const bodySlot = 'sidebar.right.pane.tab'
-    const examples = [
-      ['Demo workspace', 'Example organization'],
-      ['Demo project', 'Not connected'],
-      ['Access', 'Fixture only; no credentials'],
-      ['Sample work item', 'Review the demo intake form'],
-      ['Waiting on', 'Training reviewer (sample)'],
-      ['Next action', 'Read the sample checklist; no action is submitted.'],
-    ]
+    const companion = 'http://127.0.0.1:47623/studio'
+    function mountFrame(node) {
+      if (!node || node.getAttribute('src') === companion) return
+      // Use DOM ordering, not a React attribute: React can omit an empty
+      // boolean property. Set isolation before issuing the first request.
+      node.credentialless = true
+      if (node.credentialless === true) node.src = companion
+    }
     function Fixture() {
+      // Require a distinct cookie hostname as well as a distinct origin:
+      // different loopback ports alone do not isolate HTTP cookies.
+      const localDsh = window.location.protocol === 'http:' &&
+        window.location.hostname === 'localhost'
+      const canEmbed = localDsh &&
+        'credentialless' in window.HTMLIFrameElement.prototype
+      // Do not provide direct navigation from DSH on 127.0.0.1: the browser
+      // could attach a host-wide DSH cookie to a different loopback port.
+      const open = window.location.hostname === 'localhost'
+        ? h('a', {href: companion, target: '_blank', rel: 'noopener noreferrer'}, 'Open local AGUL companion')
+        : null
       return h('section', {
-        'aria-label': 'AI Kit Studio fixture',
-        style: { padding: '1.25rem', maxWidth: '32rem', lineHeight: 1.6, overflowWrap: 'anywhere' },
+        'aria-label': 'AI Kit Studio AGUL preview',
+        style: {display: 'flex', flexDirection: 'column', width: '100%', height: '100%', minHeight: '22rem' },
       },
-      h('p', null, 'READ-ONLY DEMO'),
-      h('h2', null, 'AI Kit Studio'),
-      h('p', null, 'These examples are synthetic. This plugin does not connect to Studio.'),
-      h('dl', null, examples.map(([label, value]) => h('div', {key: label},
-        h('dt', null, h('strong', null, label)),
-        h('dd', {style: {marginInlineStart: 0}}, value)))),
-      h('p', null, h('a', {href: 'https://studio.ai-kit.net/', target: '_blank', rel: 'noopener noreferrer'}, 'Open AI Kit Studio')))
+      h('p', {style: {paddingInline: '0.75rem'}}, 'Local AGUL preview. Synthetic data only. ', open),
+      canEmbed ? h('iframe', {
+        title: 'AI Kit Studio AGUL companion',
+        ref: mountFrame,
+        // AGUL uses the native submit event; companion CSP forbids form-action.
+
+        sandbox: 'allow-scripts allow-forms allow-same-origin',
+        referrerPolicy: 'no-referrer',
+        style: {border: 0, flex: '1 1 auto', width: '100%', minHeight: '19rem'},
+      }) : h('p', {role: 'status', style: {paddingInline: '0.75rem'}},
+        'Open DSH at http://localhost (not 127.0.0.1) in a browser that supports credentialless frames. ' +
+        'If a link is not shown, open the local companion in a separate browser profile.'))
     }
     function apply(ctx) {
       ctx.effect(() => ctx.sidebarRightTabs.register({
@@ -33,7 +49,7 @@ window.__ModuleLoader__.load({
         guide: [{
           id: 'open', order: 90,
           title: () => 'AI Kit Studio (demo)',
-          description: () => 'Open the fixture-only sidebar.',
+          description: () => 'Open the local AGUL companion.',
         }],
       }), 'aikit-studio: demo tab')
       ctx.effect(() => ctx.slots.inject(bodySlot, () => ctx.slots.register({

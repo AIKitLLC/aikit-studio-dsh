@@ -1,7 +1,7 @@
 {
   "name": "dsh-aikit-studio",
-  "version": "0.1.0",
-  "description": "Read-only synthetic AI Kit Studio sidebar fixture for DeepSeek Harness",
+  "version": "0.2.0",
+  "description": "Synthetic AI Kit Studio AGUL sidebar for DeepSeek Harness Web",
   "type": "module",
   "main": "./lib/index.js",
   "exports": {

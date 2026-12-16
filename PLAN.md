@@ -28,3 +28,18 @@ References: [Harness sidebar API](https://deepseek-harness.github.io/deepseek-ha
 - **Target:** isolated DeepSeek Harness Web 0.3.0-rc.3 on loopback. No Studio OAuth, model calls, company workspace data, or production deployment.
 - **Entry:** session view → open right sidebar → **AI Kit Studio (demo)** from **Start**. Verified the selected tab, read-only label, sample reviewer, next action, and the Studio homepage link target. Clean install and configuration readback passed; both contract tests passed.
 - **Not verified:** native Desktop packaging, Studio sign-in and scope/revocation, plugin removal, and public release. A local developer smoke is not production deployment.
+
+## AGUL-first UI (development)
+
+Use AGUL for every Studio information surface and suggestion form. DSH owns
+navigation and iframe lifecycle only. The separate Studio-facing server owns
+the published OpenAPI contract, parsed UI plan, bounded model choices, and
+input validation. UI decisions never grant capabilities. Require separate
+Studio authorization before any real workspace data or write is introduced.
+
+Follow the official AGUL v0.2.0 demos: [single-view editable proposed action](https://github.com/AIKitLLC/Adaptive-Generative-UI-Library-AGUL/tree/v0.2.0/apps/demo/src/genui),
+[chat-mode ActionView and confirm result](https://github.com/AIKitLLC/Adaptive-Generative-UI-Library-AGUL/tree/v0.2.0/apps/demo/src/genui-chat),
+and [server decision worker](https://github.com/AIKitLLC/Adaptive-Generative-UI-Library-AGUL/blob/v0.2.0/apps/demo/worker/decide.ts).
+The dev fixture follows the same OpenAPI defaults, explicit button and
+rendered result, while keeping Preview draft nonpersistent. No cloud model,
+OAuth, live write, or production rollout is implied.
