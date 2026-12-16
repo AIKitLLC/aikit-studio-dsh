@@ -21,3 +21,10 @@
 For each checkpoint record the exact source revision, tested Harness version and entry point, observed result, and what was not tested. A source commit, passing build, or pinned issue is not a live release.
 
 References: [Harness sidebar API](https://deepseek-harness.github.io/deepseek-harness/en/reference/subsystems/sidebar-right) · [Harness MCP manager](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/mcp/mcp-manager/README.md#oauth-authorization)
+
+### M0 verification (2026-12-16)
+
+- **Plugin source:** [b189273](https://github.com/AIKitLLC/aikit-studio-dsh/commit/b1892730c208c975765d7adb73c9358c45686123).
+- **Target:** isolated DeepSeek Harness Web 0.3.0-rc.3 on loopback. No Studio OAuth, model calls, company workspace data, or production deployment.
+- **Entry:** session view → open right sidebar → **AI Kit Studio (demo)** from **Start**. Verified the selected tab, read-only label, sample reviewer, next action, and the Studio homepage link target. Clean install and configuration readback passed; both contract tests passed.
+- **Not verified:** native Desktop packaging, Studio sign-in and scope/revocation, plugin removal, and public release. A local developer smoke is not production deployment.
